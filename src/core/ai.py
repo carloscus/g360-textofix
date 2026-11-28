@@ -173,6 +173,7 @@ class CorrectorIA:
         self.reintentos = reintentos
         self._api_key = api_key
         self._cliente = None
+        self._clave_cliente = None
 
     # --- Configuracion ------------------------------------------------------
 
@@ -212,10 +213,11 @@ class CorrectorIA:
         return True, ""
 
     def _obtener_cliente(self):
-        if self._cliente is None:
+        if self._cliente is None or self._clave_cliente != self.api_key:
             from google import genai
 
             self._cliente = genai.Client(api_key=self.api_key)
+            self._clave_cliente = self.api_key
         return self._cliente
 
     # --- Correccion ---------------------------------------------------------

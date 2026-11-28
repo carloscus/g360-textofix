@@ -242,6 +242,11 @@ def test_clave_mala_no_llama_al_respaldo():
     from core import nvidia as nmod
     from core.nvidia import MODELO_POR_DEFECTO, NIMCorrupta, ProveedorNIM
 
+    monkeypatch = pytest.MonkeyPatch()
+    # Asegurarse de que NIM_MODEL no sobrescriba MODELO_POR_DEFECTO,
+    # para que la prueba valide que la cadena se corta al primer modelo.
+    monkeypatch.delenv("NIM_MODEL", raising=False)
+
     llamadas: list = []
 
     class ErrorClient:
@@ -252,7 +257,6 @@ def test_clave_mala_no_llama_al_respaldo():
                 "401", request=req, response=httpx.Response(401, request=req)
             )
 
-    monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr(nmod, "_obtener_cliente", lambda httpx_mod: ErrorClient())
     try:
         prov = ProveedorNIM(api_key="mala")

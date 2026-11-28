@@ -77,6 +77,7 @@ def test_gemini_include_wrapped_contents_in_call(monkeypatch):
 
     prov = CorrectorIA(api_key="k", modelo="gemini-prueba")
     prov._cliente = cliente_mock
+    prov._clave_cliente = "k"
 
     prov.corregir("hola")
 
