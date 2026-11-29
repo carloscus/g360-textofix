@@ -253,6 +253,11 @@ def test_clave_mala_no_llama_al_respaldo():
             )
 
     monkeypatch = pytest.MonkeyPatch()
+    # Aislar NIM_MODEL: ProveedorNIM lee la variable de entorno antes del
+    # default, asi que sin esto el test depende del entorno de la maquina y
+    # falla si NIM_MODEL esta persistido a otro valor. No se toca src/: el
+    # comportamiento de produccion (leer la variable) se mantiene.
+    monkeypatch.delenv("NIM_MODEL", raising=False)
     monkeypatch.setattr(nmod, "_obtener_cliente", lambda httpx_mod: ErrorClient())
     try:
         prov = ProveedorNIM(api_key="mala")
